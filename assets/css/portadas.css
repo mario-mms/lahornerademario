@@ -45,16 +45,6 @@
   height: auto;
   border-radius: .38rem;
 }
-.home-hero-caption {
-  display: flex;
-  justify-content: flex-end;
-  padding: .55rem .1rem .1rem;
-  color: var(--accent);
-  font-size: .79rem;
-  font-weight: 600;
-}
-.home-hero-caption a { text-decoration: underline; text-underline-offset: .2em; }
-.home-hero-caption a:focus-visible,
 .home-hero .hero-actions a:focus-visible {
   outline: 3px solid var(--accent);
   outline-offset: 4px;
@@ -100,10 +90,8 @@
 }
 .interior-hero--pastry { --hero-position: center 57%; }
 
-/* Las fotos verticales o cuadradas requieren un encuadre propio. Conservamos
-   el expositor (incluidas las tres filas de panes) y el toldo de la fachada;
-   la imagen se funde con el fondo oscuro, en vez de estirarse o recortarse
-   hasta convertirse en una franja. */
+/* Encuadre específico de la fachada de Visítanos. El resto de interiores
+   conserva la imagen panorámica a sangre, como Cafetería. */
 .interior-hero--framed {
   --photo-width: min(65%, calc(var(--hero-height) * 1.18));
   --photo-left: max(0px, calc((100% - 1480px) / 2));
@@ -116,10 +104,17 @@
 .interior-hero--framed::after {
   background: linear-gradient(90deg, transparent 0%, transparent 43%, #32151233 52%, #321512 75%);
 }
+/* La panadería usa exactamente la misma portada panorámica que Cafetería.
+   El enfoque conserva hogazas y barras de las dos primeras filas. */
 .interior-hero--bread {
-  --photo-width: min(62%, calc(var(--hero-height) * .96));
-  --hero-position: center 76%;
+  --hero-position: center 53%;
   --hero-mobile-ratio: 24 / 25;
+}
+/* Nosotros: fachada a sangre, sin marco ni bandas oscuras laterales.
+   El toldo y el nombre del local permanecen en la zona superior visible. */
+.interior-hero--about {
+  --hero-position: center top;
+  --hero-mobile-ratio: 1 / 1;
 }
 .interior-hero--storefront {
   --hero-position: center top;
@@ -140,7 +135,11 @@
     max-height: 460px;
     mask-image: none;
   }
-  .interior-hero--bread .interior-hero-image { max-height: none; }
+  .interior-hero--bread .interior-hero-image {
+    max-height: none;
+    object-position: center 76%;
+  }
+  .interior-hero--about .interior-hero-image { max-height: 580px; }
   .interior-hero::after { display: none; }
   .interior-hero .page-hero-content { display: block; padding-block: 2rem 2.5rem; }
   .interior-hero h1 { font-size: clamp(2.3rem, 7vw, 3.7rem); }
@@ -155,7 +154,6 @@
 }
 @media (max-width: 400px) {
   .home-hero-inner { gap: 1.4rem; }
-  .home-hero-caption { font-size: .73rem; }
 }
 
 /* Nosotros: se conserva la fotografía completa, incluido el rostro y el
