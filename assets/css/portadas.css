@@ -1,0 +1,177 @@
+/* Inicio y portadas interiores. La fotografía y el mensaje mandan; el resto del
+   sitio (navegación, pie, galerías y contacto) conserva su diseño. */
+
+/* Inicio: la tarjeta granate se presenta completa sobre un fondo claro. */
+.home-hero {
+  color: var(--ink);
+  background: linear-gradient(115deg, var(--paper) 0%, var(--cream) 54%, #f0e2d0 100%);
+  border-bottom: 1px solid var(--line);
+}
+.home-hero-inner {
+  display: grid;
+  grid-template-columns: minmax(0, .88fr) minmax(0, 1.12fr);
+  align-items: center;
+  gap: clamp(2rem, 5vw, 5rem);
+  padding-block: clamp(2.5rem, 6vw, 6.3rem);
+}
+.home-hero-content { min-width: 0; }
+.home-hero-content .eyebrow { color: var(--accent); margin-bottom: 1rem; }
+.home-hero h1 {
+  font-size: clamp(2.8rem, 4.65vw, 4.8rem);
+  margin: 0 0 1.3rem;
+}
+.home-hero h1 em { color: var(--accent); }
+.home-hero .hero-intro {
+  max-width: 42ch;
+  margin: 0 0 1.6rem;
+  color: var(--muted);
+}
+.home-hero .hero-actions { gap: .85rem 1.25rem; }
+.home-hero .button-dark { background: var(--accent-dark); }
+.home-hero .button-dark:hover { background: var(--accent); }
+.home-hero-card {
+  min-width: 0;
+  width: 100%;
+  margin: 0;
+  padding: clamp(.45rem, .9vw, .8rem);
+  background: #fffdf9;
+  border: 1px solid #d5bd98;
+  border-radius: .65rem;
+  box-shadow: 0 20px 55px #4e291e20, 0 3px 10px #4e291e0d;
+}
+.home-hero-card img {
+  display: block;
+  width: 100%;
+  height: auto;
+  border-radius: .38rem;
+}
+.home-hero .hero-actions a:focus-visible {
+  outline: 3px solid var(--accent);
+  outline-offset: 4px;
+}
+
+/* Cafetería sirve de referencia: foto a sangre, degradado hacia la derecha,
+   texto blanco y acento dorado; en móvil, foto y texto separados. */
+.interior-hero {
+  --hero-height: clamp(480px, 43vw, 740px);
+  --hero-position: center 65%;
+  --hero-mobile-ratio: 4 / 3;
+  min-height: var(--hero-height);
+  background: #321512;
+  isolation: isolate;
+}
+.interior-hero-image {
+  display: block;
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: var(--hero-position);
+}
+.interior-hero::after {
+  background: linear-gradient(90deg, #22191300 18%, #22191325 37%, #221913b8 53%, #221913e6 100%);
+  pointer-events: none;
+}
+.interior-hero .page-hero-content {
+  display: grid;
+  grid-template-columns: minmax(0, 1.15fr) minmax(0, 1fr);
+  padding-block: clamp(2.5rem, 5vw, 4.5rem);
+}
+.interior-hero .page-hero-content > * { grid-column: 2; min-width: 0; }
+.interior-hero h1 {
+  font-size: clamp(2.75rem, 4.4vw, 4.5rem);
+  margin-bottom: 1.15rem;
+}
+.interior-hero .page-hero-content > p:not(.eyebrow) {
+  color: white;
+  margin: 0;
+  max-width: 42ch;
+}
+.interior-hero--pastry { --hero-position: center 57%; }
+
+/* Encuadre específico de la fachada de Visítanos. El resto de interiores
+   conserva la imagen panorámica a sangre, como Cafetería. */
+.interior-hero--framed {
+  --photo-width: min(65%, calc(var(--hero-height) * 1.18));
+  --photo-left: max(0px, calc((100% - 1480px) / 2));
+}
+.interior-hero--framed .interior-hero-image {
+  inset: 0 auto 0 var(--photo-left);
+  width: var(--photo-width);
+  mask-image: linear-gradient(90deg, #000 0%, #000 83%, transparent 100%);
+}
+.interior-hero--framed::after {
+  background: linear-gradient(90deg, transparent 0%, transparent 43%, #32151233 52%, #321512 75%);
+}
+/* La panadería usa exactamente la misma portada panorámica que Cafetería.
+   El enfoque conserva hogazas y barras de las dos primeras filas. */
+.interior-hero--bread {
+  --hero-position: center 53%;
+  --hero-mobile-ratio: 24 / 25;
+}
+/* Nosotros: fachada a sangre, sin marco ni bandas oscuras laterales.
+   El toldo y el nombre del local permanecen en la zona superior visible. */
+.interior-hero--about {
+  --hero-position: center top;
+  --hero-mobile-ratio: 1 / 1;
+}
+.interior-hero--storefront {
+  --hero-position: center top;
+}
+@media (min-width: 1481px) {
+  .interior-hero--framed .interior-hero-image {
+    mask-image: linear-gradient(90deg, transparent 0%, #000 8%, #000 83%, transparent 100%);
+  }
+}
+@media (max-width: 860px) {
+  .interior-hero { display: block; min-height: 0; }
+  .interior-hero .interior-hero-image {
+    position: relative;
+    inset: auto;
+    width: 100%;
+    height: auto;
+    aspect-ratio: var(--hero-mobile-ratio);
+    max-height: 460px;
+    mask-image: none;
+  }
+  .interior-hero--bread .interior-hero-image {
+    max-height: none;
+    object-position: center 76%;
+  }
+  .interior-hero--about .interior-hero-image { max-height: 580px; }
+  .interior-hero::after { display: none; }
+  .interior-hero .page-hero-content { display: block; padding-block: 2rem 2.5rem; }
+  .interior-hero h1 { font-size: clamp(2.3rem, 7vw, 3.7rem); }
+  .home-hero-inner {
+    grid-template-columns: 1fr;
+    max-width: 680px;
+    gap: 1.8rem;
+    padding-block: 1.6rem 2.6rem;
+  }
+  .home-hero-card { grid-row: 1; }
+  .home-hero h1 { font-size: clamp(2.45rem, 8.5vw, 3.7rem); }
+}
+@media (max-width: 400px) {
+  .home-hero-inner { gap: 1.4rem; }
+}
+
+/* Nosotros: se conserva la fotografía completa, incluido el rostro y el
+   distintivo que sostiene la persona. Las proporciones son las originales. */
+.about-portrait.single-feature-image {
+  width: min(calc(100% - 48px), 960px);
+  height: auto;
+  margin-top: clamp(2rem, 4vw, 3rem);
+  border: 1px solid var(--line);
+  border-radius: .65rem;
+  background: var(--cream);
+  box-shadow: 0 12px 35px #29251f12;
+}
+.about-portrait.single-feature-image img {
+  width: 100%;
+  height: auto;
+  object-fit: contain;
+}
+@media (max-width: 640px) {
+  .about-portrait.single-feature-image { width: calc(100% - 32px); }
+}

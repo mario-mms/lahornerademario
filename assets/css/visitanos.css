@@ -1,0 +1,199 @@
+/* Tarjetas y mapa exclusivos de Visítanos. Sin bibliotecas externas. */
+.contact-section {
+  background: var(--paper);
+  padding-block: clamp(2.7rem, 5vw, 4.5rem);
+}
+.contact-section h2 {
+  text-align: center;
+  margin-bottom: 1.8rem;
+}
+.contact-section h2 em {
+  color: var(--accent);
+}
+.contact-grid {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 1rem;
+}
+.contact-card {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: .55rem;
+  min-width: 0;
+  padding: clamp(1rem, 2.5vw, 1.6rem) .8rem;
+  min-height: 184px;
+  border: 1px solid var(--line);
+  border-radius: .8rem;
+  background: var(--cream);
+  text-align: center;
+  transition: transform .22s ease, box-shadow .22s ease, border-color .22s ease;
+}
+.contact-card-icon,
+.contact-location-icon {
+  display: grid;
+  place-items: center;
+  flex: 0 0 auto;
+  width: 60px;
+  height: 60px;
+  border-radius: 50%;
+  background: var(--accent);
+  color: #fff;
+}
+.contact-card-icon svg,
+.contact-location-icon svg {
+  width: 29px;
+  height: 29px;
+}
+.contact-card-title {
+  color: var(--accent-dark);
+  font-size: 1.05rem;
+  font-weight: 700;
+}
+.contact-card-detail {
+  font-size: .83rem;
+  color: var(--muted);
+  overflow-wrap: anywhere;
+}
+.contact-card-whatsapp {
+  background: #e8f5eb;
+  border-color: #bedac6;
+}
+.contact-card-whatsapp .contact-card-icon {
+  background: #177844;
+}
+.contact-card-whatsapp .contact-card-title {
+  color: #146138;
+}
+.contact-card-whatsapp .contact-card-detail {
+  color: #365b44;
+}
+.contact-card:focus-visible,
+.contact-directions:focus-visible {
+  outline: 3px solid var(--accent);
+  outline-offset: 4px;
+}
+@media (hover: hover) {
+  .contact-card:hover {
+    border-color: var(--gold);
+    box-shadow: 0 12px 30px #5d100e14;
+    transform: translateY(-4px);
+  }
+  .contact-card-whatsapp:hover {
+    border-color: #177844;
+    box-shadow: 0 12px 30px #1778441a;
+  }
+}
+.contact-location {
+  background: var(--cream);
+  border-top: 1px solid var(--line);
+  padding-block: clamp(2.5rem, 5vw, 4rem);
+}
+.contact-location-heading,
+.contact-address {
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+}
+.contact-location-heading {
+  justify-content: space-between;
+  margin-bottom: 1.5rem;
+  gap: 1.4rem;
+}
+.contact-location-heading h2 {
+  margin: 0 0 .45rem;
+  font-size: clamp(2rem, 3.5vw, 3rem);
+}
+.contact-address p {
+  margin: 0;
+  color: var(--muted);
+}
+.contact-location-icon {
+  width: 54px;
+  height: 54px;
+}
+.contact-location-icon svg {
+  width: 26px;
+  height: 26px;
+}
+.contact-directions {
+  flex-shrink: 0;
+  background: var(--accent);
+  gap: .7rem;
+}
+.contact-directions svg {
+  width: 19px;
+  height: 19px;
+  flex-shrink: 0;
+}
+.contact-map {
+  border: 1px solid var(--line);
+  border-radius: .9rem;
+  background: var(--paper);
+  box-shadow: 0 10px 24px #5d100e0d;
+  min-height: 0;
+}
+.contact-map iframe {
+  width: 100%;
+  height: clamp(310px, 42vw, 430px);
+  min-height: 0;
+  border: 0;
+  border-radius: 0;
+}
+@media (max-width: 950px) {
+  .contact-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+@media (max-width: 640px) {
+  .contact-grid {
+    gap: .7rem;
+  }
+  .contact-card {
+    min-height: 155px;
+    padding: 1rem .5rem;
+    gap: .45rem;
+  }
+  .contact-card-icon {
+    width: 48px;
+    height: 48px;
+  }
+  .contact-card-icon svg {
+    width: 25px;
+    height: 25px;
+  }
+  .contact-card-title {
+    font-size: .95rem;
+  }
+  .contact-card-detail {
+    font-size: .76rem;
+  }
+  .contact-location-heading {
+    align-items: flex-start;
+    flex-direction: column;
+  }
+  .contact-directions {
+    width: 100%;
+  }
+  .contact-address {
+    align-items: flex-start;
+  }
+  .contact-location-icon {
+    width: 44px;
+    height: 44px;
+  }
+}
+@media (max-width: 345px) {
+  .contact-grid {
+    grid-template-columns: 1fr;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .contact-card {
+    transition: none;
+  }
+  .contact-card:hover {
+    transform: none;
+  }
+}

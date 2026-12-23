@@ -1,0 +1,118 @@
+/* Panadería: portada dividida, proveedores y encargos. Estilos aislados de las demás páginas. */
+/* La portada de Panadería comparte los estilos de portadas.css. */
+.site-nav a[aria-current="page"] {
+  color: var(--accent);
+  text-decoration: underline;
+  text-underline-offset: .5em;
+  text-decoration-thickness: 2px;
+}
+.bread-suppliers { padding-block: clamp(1.7rem, 3vw, 3rem); }
+.bread-container { max-width: 1100px; }
+.bread-section-heading { text-align: center; margin-bottom: 1.35rem; }
+.bread-section-heading h2 {
+  margin: 0 0 .45rem;
+  font-size: clamp(2rem, 3.2vw, 2.8rem);
+}
+.bread-section-heading p, .bread-provider-card p, .bread-order-copy p {
+  margin: 0;
+  color: var(--muted);
+  font-size: .95rem;
+}
+.bread-provider-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 1.25rem;
+}
+.bread-provider-card {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  padding: 1.3rem 1rem 1.1rem;
+  text-align: center;
+  background: white;
+  border: 1px solid var(--line);
+  border-radius: .85rem;
+  min-width: 0;
+}
+.bread-provider-logo {
+  display: grid;
+  place-items: center;
+  width: 100%;
+  height: 145px;
+  margin-bottom: .6rem;
+}
+.bread-provider-logo img {
+  display: block;
+  width: auto;
+  height: auto;
+  max-width: 100%;
+  max-height: 100%;
+  object-fit: contain;
+}
+.bread-provider-logo .bread-logo-prado { width: 140px; }
+.bread-provider-logo .bread-logo-heras { width: 270px; }
+.bread-provider-card h3 {
+  margin: .25rem 0 .25rem;
+  font-family: var(--display);
+  font-size: clamp(1.35rem, 2.2vw, 1.65rem);
+  font-weight: 500;
+  line-height: 1.25;
+}
+.bread-provider-card p { margin-bottom: .8rem; }
+.bread-supply-days {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  margin-top: auto;
+  border-radius: 999px;
+  padding: .5rem 1.4rem;
+  background: var(--accent);
+  color: white;
+  font-size: .75rem;
+  font-weight: 700;
+  letter-spacing: .025em;
+  text-transform: uppercase;
+}
+.bread-order {
+  margin-top: clamp(1.5rem, 3vw, 2.25rem);
+  padding: clamp(1.2rem, 2.8vw, 2rem);
+  display: grid;
+  grid-template-columns: minmax(0, 1.2fr) minmax(0, .85fr);
+  align-items: center;
+  gap: 1.5rem;
+  background: var(--cream);
+  border: 1px solid var(--line);
+  border-radius: .85rem;
+}
+.bread-order-copy h2 {
+  margin: 0 0 .5rem;
+  color: var(--accent);
+  font-size: clamp(1.85rem, 3vw, 2.55rem);
+}
+.bread-order-actions { display: grid; gap: .75rem; min-width: 0; }
+.bread-order-actions .button {
+  justify-content: flex-start;
+  gap: .7rem;
+  min-height: 48px;
+  padding: .75rem 1rem;
+  font-size: .87rem;
+  line-height: 1.3;
+}
+.bread-order-actions svg { width: 1.2rem; height: 1.2rem; flex: none; }
+.bread-order-whatsapp { background: #177844; color: white; }
+.bread-order-whatsapp:hover { background: #126438; }
+.bread-order-phone { background: white; border-color: var(--accent); color: var(--accent); }
+.bread-order-phone:hover { background: #fdf7f1; }
+.bread-order-actions a:focus-visible { outline: 3px solid var(--accent); outline-offset: 3px; }
+
+@media (max-width: 760px) {
+  .bread-provider-grid, .bread-order { grid-template-columns: 1fr; }
+  .bread-provider-grid { gap: .85rem; }
+  .bread-order { gap: 1.1rem; }
+  .bread-order-actions .button { justify-content: center; }
+}
+@media (max-width: 380px) {
+  .bread-provider-logo { height: 125px; }
+  .bread-provider-logo .bread-logo-prado { width: 120px; }
+  .bread-provider-logo .bread-logo-heras { width: 235px; }
+}
