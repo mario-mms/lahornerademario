@@ -14,8 +14,8 @@ la-hornera-de-mario/
 │   ├── cafeteria.html
 │   └── visitanos.html
 └── assets/
-    ├── css/ (main.css, pages.css)
-    ├── js/ (main.js)
+    ├── css/ (main.css, pages.css, cafeteria.css)
+    ├── js/ (main.js, cafeteria.js)
     └── images/ (imágenes reemplazables)
 ```
 
@@ -63,12 +63,13 @@ Consejo: conserva siempre una copia de las imágenes originales y usa fotos prop
 
 ## Galerías preparadas de panadería y cafetería
 
-Las páginas `pages/panaderia.html` y `pages/cafeteria.html` tienen seis tarjetas de ejemplo cada una, con imágenes SVG provisionales que mantienen la paleta granate, crema y dorado. No son fotos reales ni afirman que todos esos productos estén disponibles: cambia los títulos y descripciones para que coincidan con la oferta del negocio.
+La galería de panadería dispone de tarjetas de muestra. Guarda sus fotos en `assets/images/panaderia/` y sustituye los archivos y títulos de las tarjetas correspondientes.
 
-- Panadería: guarda fotos en `assets/images/panaderia/`.
-- Cafetería: guarda fotos en `assets/images/cafeteria/`.
-
-Para cambiar una imagen, abre la página correspondiente, busca la tarjeta (por ejemplo `Hogazas` o `Desayunos`) y cambia el `src` de su etiqueta `<img>` por la ruta de tu archivo. Ejemplo: `../assets/images/panaderia/hogazas.jpg`. Actualiza también `alt` para describir la foto. No hace falta tocar el CSS ni el JavaScript. Cada carpeta contiene un `LEEME.txt` con los mismos pasos.
+### Cafetería
+- Portada: `assets/images/cafeteria.jpg`.
+- Carta de desayunos: `assets/images/cafeteria/desayunos.png`. Para actualizarla, sustituye ese archivo con el mismo nombre o actualiza las cuatro referencias a la carta en `pages/cafeteria.html` (enlaces e imágenes); revisa también la lista de desayunos y los textos alternativos. Mantén las dimensiones de las etiquetas de imagen acordes al archivo nuevo.
+- Galería: conserva las fotos de tortilla, tostada y croissant relleno. Para añadir otra, sube la foto a `assets/images/cafeteria/`, copia un bloque `<article class="product-card">` de la galería en `pages/cafeteria.html`, cambia la ruta, dimensiones, texto alternativo y título. Usa un valor único de `data-photo-slot`. La cuadrícula se adapta a la cantidad de tarjetas automáticamente.
+- Los estilos y las interacciones propios de esta página están en `assets/css/cafeteria.css` y `assets/js/cafeteria.js`. Los SVG de muestra se conservan en el repositorio, pero no se muestran en la galería de cafetería.
 
 
 ## Páginas legales y privacidad

@@ -3,7 +3,9 @@
 <meta name="description" content="Cafetería de La Hornera de Mario en Guardo."><meta name="theme-color" content="#811915"><title>Cafetería | La Hornera de Mario</title>
 <link rel="icon" href="../assets/images/logo-hornera.jpg" type="image/jpeg">
 <link rel="stylesheet" href="../assets/css/main.css"><link rel="stylesheet" href="../assets/css/pages.css">
-<script src="../assets/js/main.js" defer></script></head><body>
+<link rel="stylesheet" href="../assets/css/cafeteria.css">
+<script src="../assets/js/main.js" defer></script>
+<script src="../assets/js/cafeteria.js" defer></script></head><body>
 <a class="skip-link" href="#contenido">Saltar al contenido</a><div class="site-header-shell">
   <div class="announcement">Pastelería artesanal · Panadería · Cafetería en Guardo</div>
   <header class="site-header">
@@ -23,14 +25,82 @@
       </nav>
     </div>
   </header>
-</div><main id="contenido"><section class="page-hero"><div class="page-hero-bg" style="background-image:url('../assets/images/cafeteria.jpg')"></div><div class="page-hero-content container"><p class="eyebrow eyebrow-light">Cafetería</p><h1>Un café, algo dulce<br>y <em>un rato para ti.</em></h1><p>Haz una pausa y disfruta del momento en nuestra cafetería.</p></div></section><section class="page-section"><div class="container story-grid"><div><p class="eyebrow">La Hornera de Mario</p><h2>Cafetería con un toque de <em>dulzura.</em></h2></div><div><p>Un café para empezar el día, una merienda tranquila o una charla acompañada de algo dulce. Personaliza esta sección con la oferta real de bebidas y desayunos.</p><p class="content-note">Sustituye este texto por información real del negocio antes de publicar.</p><a class="button button-dark" href="visitanos.html">Ven a conocernos ↗</a></div></div><div class="container"><div class="section-heading photo-gallery-heading"><div><p class="eyebrow">Nuestra cafetería</p><h2>Una pausa para <em>disfrutar.</em></h2></div><p>Espacios preparados para enseñar el café, las bebidas y las propuestas de desayuno o merienda que servís.</p></div><div class="product-grid cafe-grid">
-<article class="product-card"><img src="../assets/images/cafeteria/tortilla.jpg" data-photo-slot="cafe-bebidas" alt="Tortilla" loading="lazy"><div class="product-card-copy"><h3>Café e infusiones</h3><p>Añade fotos de los cafés e infusiones que preparáis.</p></div></article>
-<article class="product-card"><img src="../assets/images/cafeteria/tostada.jpg" data-photo-slot="cafe-desayunos" alt="Tostada de jamón con tomate" loading="lazy"><div class="product-card-copy"><h3>Desayunos</h3><p>Ideas para empezar el día. Ajusta el texto a vuestra oferta real.</p></div></article>
-<article class="product-card"><img src="../assets/images/cafeteria/croissantrelleno.jpg" data-photo-slot="cafe-chocolate" alt="Croissant relleno" loading="lazy"><div class="product-card-copy"><h3>Chocolate caliente</h3><p>Un espacio para bebidas calientes y de temporada.</p></div></article>
-<article class="product-card"><img src="../assets/images/cafeteria/bebidas-frias.svg" data-photo-slot="cafe-frias" alt="Bebidas frías" loading="lazy"><div class="product-card-copy"><h3>Bebidas frías</h3><p>Añade las bebidas frías disponibles en el local.</p></div></article>
-<article class="product-card"><img src="../assets/images/cafeteria/meriendas.svg" data-photo-slot="cafe-meriendas" alt="Meriendas" loading="lazy"><div class="product-card-copy"><h3>Meriendas</h3><p>Café, bebida y algo dulce para acompañar.</p></div></article>
-<article class="product-card"><img src="../assets/images/cafeteria/ambiente.svg" data-photo-slot="cafe-ambiente" alt="El rincón de la cafetería" loading="lazy"><div class="product-card-copy"><h3>El rincón de la cafetería</h3><p>Una foto del interior o de vuestra barra.</p></div></article>
-</div></div></section></main><footer class="site-footer">
+</div><main id="contenido"><section class="page-hero"><div class="page-hero-bg" style="background-image:url('../assets/images/cafeteria.jpg')"></div><div class="page-hero-content container"><p class="eyebrow eyebrow-light">Cafetería</p><h1>Un café, algo dulce<br>y <em>un rato para ti.</em></h1><p>Haz una pausa y disfruta del momento en nuestra cafetería.</p></div></section><section class="page-section cafe-intro">
+  <div class="container story-grid">
+    <div>
+      <p class="eyebrow">La Hornera de Mario</p>
+      <h2>Cafetería con un toque de <em>dulzura.</em></h2>
+    </div>
+    <div>
+      <p>Un café para empezar el día, una merienda tranquila o una charla acompañada de algo dulce. En nuestra cafetería de Guardo siempre hay un buen momento para hacer una pausa.</p>
+      <a class="button button-dark" href="visitanos.html">Ven a conocernos ↗</a>
+    </div>
+  </div>
+</section>
+<section class="page-section cafe-breakfast" aria-labelledby="breakfast-title">
+  <div class="container cafe-breakfast-grid" data-cafe-reveal>
+    <div class="cafe-breakfast-copy">
+      <h2 id="breakfast-title">Nuestros <em>desayunos.</em></h2>
+      <p class="cafe-breakfast-intro">¿Dulce o salado? Elige cómo empezar el día y acompáñalo de un buen café o un zumo de naranja recién exprimido.</p>
+      <ul class="cafe-breakfast-list">
+        <li>Croissant y croissant a la plancha</li>
+        <li>Tostada con mantequilla y mermelada</li>
+        <li>Tostada con aceite, tomate y jamón</li>
+        <li>Tortilla</li>
+        <li>Cualquier pieza de nuestra vitrina diaria</li>
+      </ul>
+      <a class="button button-dark cafe-menu-button" href="../assets/images/cafeteria/desayunos.png" data-breakfast-open>Ampliar carta <span aria-hidden="true">↗</span></a>
+    </div>
+    <figure class="cafe-breakfast-figure">
+      <a class="cafe-menu-preview" href="../assets/images/cafeteria/desayunos.png" data-breakfast-open aria-label="Ampliar carta de desayunos">
+        <img src="../assets/images/cafeteria/desayunos.png" alt="Carta ilustrada de desayunos de La Hornera de Mario" width="1024" height="1536" loading="lazy" decoding="async">
+      </a>
+    </figure>
+  </div>
+</section>
+<section class="page-section cafe-gallery" aria-labelledby="cafe-gallery-title">
+  <div class="container">
+    <div class="section-heading" data-cafe-reveal>
+      <div>
+        <h2 id="cafe-gallery-title">Una pausa para <em>disfrutar.</em></h2>
+      </div>
+      <p>Algunas de las propuestas de nuestra cafetería para desayunar o merendar.</p>
+    </div>
+    <div class="product-grid cafe-grid">
+      <!-- Añade nuevas tarjetas copiando un article y cambiando la imagen, el título y el texto. -->
+      <article class="product-card" data-cafe-reveal>
+        <img src="../assets/images/cafeteria/tortilla.jpg" data-photo-slot="cafe-tortilla" alt="Tortilla" width="1536" height="2048" loading="lazy" decoding="async">
+        <div class="product-card-copy"><h3>Tortilla</h3></div>
+      </article>
+      <article class="product-card" data-cafe-reveal>
+        <img src="../assets/images/cafeteria/tostada.jpg" data-photo-slot="cafe-tostada" alt="Tostada de jamón con tomate" width="1200" height="1600" loading="lazy" decoding="async">
+        <div class="product-card-copy"><h3>Tostada de jamón y tomate</h3></div>
+      </article>
+      <article class="product-card" data-cafe-reveal>
+        <img src="../assets/images/cafeteria/croissantrelleno.jpg" data-photo-slot="cafe-croissant" alt="Croissant relleno" width="1600" height="1200" loading="lazy" decoding="async">
+        <div class="product-card-copy"><h3>Croissant relleno</h3></div>
+      </article>
+    </div>
+  </div>
+</section>
+<section class="cafe-visit">
+  <div class="container visit-strip-inner">
+    <div><h2>¿Nos tomamos un café?</h2><p>Te esperamos en La Hornera de Mario, en Guardo.</p></div>
+    <a class="button button-light" href="visitanos.html">Cómo llegar <span aria-hidden="true">↗</span></a>
+  </div>
+</section>
+<dialog class="cafe-menu-dialog" id="breakfast-dialog" aria-labelledby="breakfast-dialog-title">
+  <div class="cafe-dialog-toolbar">
+    <h2 id="breakfast-dialog-title">Carta de desayunos</h2>
+    <div class="cafe-dialog-actions">
+      <button class="cafe-dialog-button" type="button" data-breakfast-zoom aria-pressed="false">Ampliar</button>
+      <button class="cafe-dialog-button cafe-dialog-close" type="button" data-breakfast-close autofocus>Cerrar <span aria-hidden="true">×</span></button>
+    </div>
+  </div>
+  <div class="cafe-dialog-scroll" tabindex="0" role="region" aria-label="Carta de desayunos ampliable">
+    <img src="../assets/images/cafeteria/desayunos.png" alt="Croissant, croissant a la plancha, tostadas de mantequilla y mermelada o aceite, tomate y jamón, tortilla, piezas de la vitrina y zumo natural de naranja recién exprimido." width="1024" height="1536" loading="lazy" decoding="async">
+  </div>
+</dialog></main><footer class="site-footer">
   <div class="container footer-main footer-brand-row">
     <a class="footer-brand" href="../index.html" aria-label="La Hornera de Mario, inicio">
       <img src="../assets/images/logo-hornera.jpg" alt="La Hornera de Mario" class="footer-logo">
