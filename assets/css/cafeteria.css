@@ -1,4 +1,58 @@
 /* Diseño exclusivo de Cafetería. La cabecera y el pie conservan los estilos comunes. */
+
+/* Portada: la cafetera queda visible a la izquierda; el texto ocupa la derecha. */
+.cafe-hero {
+  min-height: clamp(480px, 43vw, 740px);
+  background: #321512;
+}
+.cafe-hero .page-hero-bg {
+  background-size: cover;
+  background-position: center 65%;
+}
+.cafe-hero::after {
+  background: linear-gradient(90deg, #22191300 18%, #22191325 37%, #221913b8 53%, #221913e6 100%);
+}
+.cafe-hero .page-hero-content {
+  display: grid;
+  grid-template-columns: minmax(0, 1.15fr) minmax(0, 1fr);
+  padding-block: clamp(2.5rem, 5vw, 4.5rem);
+}
+.cafe-hero .page-hero-content > * {
+  grid-column: 2;
+}
+.cafe-hero h1 {
+  font-size: clamp(2.75rem, 4.4vw, 4.5rem);
+  margin-bottom: 1.15rem;
+}
+.cafe-hero .page-hero-content > p:not(.eyebrow) {
+  color: #fff;
+  margin-bottom: 0;
+}
+
+/* En pantallas estrechas, la foto conserva su proporción y el texto no la tapa. */
+@media (max-width: 860px) {
+  .cafe-hero {
+    display: block;
+    min-height: 0;
+  }
+  .cafe-hero .page-hero-bg {
+    position: relative;
+    inset: auto;
+    aspect-ratio: 4 / 3;
+    max-height: 460px;
+    background-position: center 65%;
+  }
+  .cafe-hero::after {
+    display: none;
+  }
+  .cafe-hero .page-hero-content {
+    display: block;
+    padding-block: 2rem 2.5rem;
+  }
+  .cafe-hero h1 {
+    font-size: clamp(2.3rem, 7vw, 3.7rem);
+  }
+}
 .cafe-intro {
   padding-block: clamp(2.5rem, 5vw, 4.5rem);
 }
