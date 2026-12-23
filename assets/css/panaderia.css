@@ -1,44 +1,5 @@
 /* Panadería: portada dividida, proveedores y encargos. Estilos aislados de las demás páginas. */
-.bread-hero {
-  background: var(--accent-dark);
-  color: var(--cream);
-}
-.bread-hero-inner {
-  max-width: 1440px;
-  margin-inline: auto;
-  display: grid;
-  grid-template-columns: minmax(0, 1.05fr) minmax(0, .95fr);
-  align-items: stretch;
-}
-.bread-hero-photo { min-width: 0; overflow: hidden; }
-.bread-hero-photo img {
-  display: block;
-  width: 100%;
-  height: auto;
-  /* La foto es vertical: un marco casi cuadrado conserva las tres filas
-     del expositor. El foco inferior evita el techo sin cortar las hogazas. */
-  aspect-ratio: 24 / 25;
-  object-fit: cover;
-  object-position: center 76%;
-}
-.bread-hero-copy {
-  align-self: center;
-  min-width: 0;
-  padding: clamp(2rem, 4.5vw, 4.5rem);
-}
-.bread-hero-copy .eyebrow { margin-bottom: 1.1rem; }
-.bread-hero-copy h1 {
-  margin: 0 0 1.5rem;
-  color: white;
-  font-size: clamp(2.5rem, 4.1vw, 4.4rem);
-  line-height: 1.13;
-}
-.bread-hero-copy > p:not(.eyebrow) {
-  max-width: 37ch;
-  margin: 0;
-  color: var(--cream);
-  font-size: clamp(.98rem, 1.25vw, 1.12rem);
-}
+/* La portada de Panadería comparte los estilos de portadas.css. */
 .site-nav a[aria-current="page"] {
   color: var(--accent);
   text-decoration: underline;
@@ -145,9 +106,7 @@
 .bread-order-actions a:focus-visible { outline: 3px solid var(--accent); outline-offset: 3px; }
 
 @media (max-width: 760px) {
-  .bread-hero-inner, .bread-provider-grid, .bread-order { grid-template-columns: 1fr; }
-  .bread-hero-copy { padding: 2rem max(16px, calc((100% - 600px) / 2)) 2.4rem; }
-  .bread-hero-copy h1 { font-size: clamp(2.35rem, 8vw, 3.4rem); }
+  .bread-provider-grid, .bread-order { grid-template-columns: 1fr; }
   .bread-provider-grid { gap: .85rem; }
   .bread-order { gap: 1.1rem; }
   .bread-order-actions .button { justify-content: center; }

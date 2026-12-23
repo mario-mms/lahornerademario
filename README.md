@@ -56,7 +56,7 @@ La página `pages/pasteleria.html` incluye 12 tarjetas de productos listas para 
 Las tarjetas iniciales usan ilustraciones provisionales, no fotografías reales. En `assets/images/productos/fotos/` hay notas para ayudarte a organizar las fotos. Esa carpeta sirve para organizar; las imágenes no se añaden solas a la web.
 
 ### Fotos en las demás páginas
-Las páginas de panadería, cafetería y nosotros ya tienen una imagen destacada provisional. Para sustituirla, guarda la foto en `assets/images/` y cambia el `src` de la etiqueta `<img>` correspondiente en el HTML de esa página. La imagen de portada se configura en el atributo `background-image` de la sección `page-hero`; busca `page-hero-bg` y cambia la ruta por la foto elegida.
+Las páginas de pastelería, panadería, cafetería, nosotros y visítanos utilizan fotografías reales de portada. Para sustituirla, guarda la foto en `assets/images/` y cambia el `src` de la etiqueta `<img>` correspondiente en el HTML de esa página. Las portadas interiores utilizan una etiqueta `<img class="interior-hero-image">`; actualiza `src`, dimensiones y `alt` cuando cambies la foto.
 
 Consejo: conserva siempre una copia de las imágenes originales y usa fotos propias del negocio con permiso para publicarlas.
 
@@ -64,7 +64,7 @@ Consejo: conserva siempre una copia de las imágenes originales y usa fotos prop
 ## Galerías preparadas de panadería y cafetería
 
 ### Panadería
-- Portada: `assets/images/panaderia.jpg`. Se utiliza la foto real sin texto encima; el encuadre se controla con `aspect-ratio` y `object-position` en `assets/css/panaderia.css`. Si cambias la foto, revisa sus dimensiones y el texto alternativo en `pages/panaderia.html`.
+- Portada: `assets/images/panaderia.jpg`. Se utiliza la foto real con el texto situado a la derecha en escritorio y debajo de la foto en móviles; el encuadre se controla con las variables de `.interior-hero--bread` en `assets/css/portadas.css`. Si cambias la foto, revisa sus dimensiones y el texto alternativo en `pages/panaderia.html`.
 - Proveedores y días de suministro: se editan en `pages/panaderia.html`; los logotipos se guardan en `assets/images/panaderia/proveedor-prado.jpg` y `assets/images/panaderia/proveedor-jesus-heras.jpg`. Son muestras obtenidas de las páginas oficiales ([Prado](https://www.facebook.com/panaderiaprado/), [Jesús Heras](https://www.panaderiajesusheras.es/)); antes de publicar en producción, confirma con los proveedores el uso de sus logotipos y sustitúyelos por los archivos originales si los facilitan.
 - Encargos: el enlace de WhatsApp incluye un mensaje preparado con día de recogida, tipo de pan y cantidad; el enlace telefónico utiliza el mismo número que Visítanos. Si cambia el número, actualiza ambos HTML. Los SVG de la antigua galería se conservan en el repositorio, pero ya no se muestran.
 
@@ -97,7 +97,9 @@ Consulta `SECURITY.md`. Activa HTTPS en Settings → Pages, protege tu cuenta Gi
 - El correo figura en el enlace `mailto:` y en el texto de su tarjeta. El enlace y el nombre de usuario de Instagram también se pueden editar en el mismo HTML.
 - Los estilos de las tarjetas y el mapa están en `assets/css/visitanos.css`.
 - Portada de Inicio: `assets/images/principal.jpg`. Se muestra completa; si cambias la tarjeta, actualiza sus dimensiones, texto alternativo y enlace de ampliación en `index.html`.
-- Portadas de Nosotros y Visítanos: ambas utilizan `assets/images/hornera.webp`. Sustituye ese archivo para cambiar las dos a la vez; revisa las dimensiones y los textos alternativos de sus etiquetas `<img>` si cambia la fotografía. Los estilos comunes de las tres portadas están en `assets/css/portadas.css`.
+- Portadas de Nosotros y Visítanos: ambas utilizan `assets/images/hornera.webp`. Sustituye ese archivo para cambiar las dos a la vez; revisa las dimensiones y los textos alternativos de sus etiquetas `<img>` si cambia la fotografía. Las portadas interiores de Cafetería, Pastelería, Panadería, Nosotros y Visítanos comparten los estilos de `assets/css/portadas.css`. Cada clase `.interior-hero--…` ajusta el encuadre de su foto. La portada del Inicio conserva un diseño propio con la tarjeta completa sobre fondo crema.
 - El favicon utiliza `assets/images/logo-hornera.jpg`. Si se cambia el logotipo, actualiza esa imagen o la referencia del favicon en todas las páginas.
 - Las imágenes de productos de pastelería están en `assets/images/pasteleria/`.
 - La ubicación enlazada en Google Maps es el enlace compartido proporcionado. El mapa incrustado utiliza la URL de Google Maps construida a partir de ese enlace; verifica visualmente la ubicación tras publicar, ya que Google puede cambiar el comportamiento de las URL compartidas.
+
+- Portada de Pastelería: `assets/images/pasteleria.jpg`. La foto de la persona en Nosotros utiliza `assets/images/nosotros.jpg` y se muestra completa, sin recortes.

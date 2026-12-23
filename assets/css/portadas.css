@@ -1,126 +1,179 @@
-/* Portadas del inicio, Nosotros y Visítanos; sin modificar las demás páginas. */
+/* Inicio y portadas interiores. La fotografía y el mensaje mandan; el resto del
+   sitio (navegación, pie, galerías y contacto) conserva su diseño. */
 
-/* La tarjeta del local se muestra completa, sin degradados ni texto encima. */
+/* Inicio: la tarjeta granate se presenta completa sobre un fondo claro. */
 .home-hero {
-  color: var(--cream);
-  background: #65120f;
-  padding-top: clamp(.8rem, 2.4vw, 2rem);
+  color: var(--ink);
+  background: linear-gradient(115deg, var(--paper) 0%, var(--cream) 54%, #f0e2d0 100%);
+  border-bottom: 1px solid var(--line);
 }
+.home-hero-inner {
+  display: grid;
+  grid-template-columns: minmax(0, .88fr) minmax(0, 1.12fr);
+  align-items: center;
+  gap: clamp(2rem, 5vw, 5rem);
+  padding-block: clamp(2.5rem, 6vw, 6.3rem);
+}
+.home-hero-content { min-width: 0; }
+.home-hero-content .eyebrow { color: var(--accent); margin-bottom: 1rem; }
+.home-hero h1 {
+  font-size: clamp(2.8rem, 4.65vw, 4.8rem);
+  margin: 0 0 1.3rem;
+}
+.home-hero h1 em { color: var(--accent); }
+.home-hero .hero-intro {
+  max-width: 42ch;
+  margin: 0 0 1.6rem;
+  color: var(--muted);
+}
+.home-hero .hero-actions { gap: .85rem 1.25rem; }
+.home-hero .button-dark { background: var(--accent-dark); }
+.home-hero .button-dark:hover { background: var(--accent); }
 .home-hero-card {
-  width: min(calc(100% - 32px), 1180px);
-  margin: 0 auto;
+  min-width: 0;
+  width: 100%;
+  margin: 0;
+  padding: clamp(.45rem, .9vw, .8rem);
+  background: #fffdf9;
+  border: 1px solid #d5bd98;
+  border-radius: .65rem;
+  box-shadow: 0 20px 55px #4e291e20, 0 3px 10px #4e291e0d;
 }
 .home-hero-card img {
   display: block;
   width: 100%;
   height: auto;
-  border: 1px solid #d9b47c52;
-  border-radius: .35rem;
+  border-radius: .38rem;
 }
 .home-hero-caption {
   display: flex;
-  justify-content: space-between;
-  align-items: center;
-  flex-wrap: wrap;
-  gap: .35rem 1rem;
-  padding-top: .5rem;
-  color: #ead8bd;
-  font-size: .75rem;
+  justify-content: flex-end;
+  padding: .55rem .1rem .1rem;
+  color: var(--accent);
+  font-size: .79rem;
+  font-weight: 600;
 }
-.home-hero-caption a {
-  text-decoration: underline;
-  text-underline-offset: .2em;
-}
-.home-hero-content {
-  display: grid;
-  grid-template-columns: minmax(0, 1.05fr) minmax(0, .95fr);
-  gap: clamp(1.5rem, 4vw, 4rem);
-  align-items: center;
-  padding-block: clamp(2rem, 4vw, 3.5rem);
-}
-.home-hero h1 {
-  font-size: clamp(2.4rem, 4.3vw, 4.1rem);
-  margin: 0;
-}
-.home-hero .hero-intro {
-  margin: 0 0 1.25rem;
-  color: #f8f3eb;
-}
+.home-hero-caption a { text-decoration: underline; text-underline-offset: .2em; }
 .home-hero-caption a:focus-visible,
 .home-hero .hero-actions a:focus-visible {
-  outline: 3px solid var(--gold);
+  outline: 3px solid var(--accent);
   outline-offset: 4px;
 }
 
-/* Fachada común: recortar únicamente parte del pavimento, nunca el toldo.
-   El texto vive en una columna independiente y no se superpone a la foto. */
-.storefront-hero {
-  background: var(--accent-dark);
-  color: var(--cream);
+/* Cafetería sirve de referencia: foto a sangre, degradado hacia la derecha,
+   texto blanco y acento dorado; en móvil, foto y texto separados. */
+.interior-hero {
+  --hero-height: clamp(480px, 43vw, 740px);
+  --hero-position: center 65%;
+  --hero-mobile-ratio: 4 / 3;
+  min-height: var(--hero-height);
+  background: #321512;
+  isolation: isolate;
 }
-.storefront-hero-inner {
-  display: grid;
-  grid-template-columns: minmax(0, 1.25fr) minmax(0, 1fr);
-  max-width: 1480px;
-  margin-inline: auto;
-  align-items: center;
-}
-.storefront-photo {
-  overflow: hidden;
-  min-width: 0;
-}
-.storefront-photo img {
+.interior-hero-image {
   display: block;
+  position: absolute;
+  inset: 0;
   width: 100%;
-  height: auto;
-  aspect-ratio: 4 / 3;
+  height: 100%;
   object-fit: cover;
-  object-position: center top;
+  object-position: var(--hero-position);
 }
-.storefront-copy {
-  padding: clamp(2rem, 4.5vw, 5rem);
-  min-width: 0;
+.interior-hero::after {
+  background: linear-gradient(90deg, #22191300 18%, #22191325 37%, #221913b8 53%, #221913e6 100%);
+  pointer-events: none;
 }
-.storefront-copy h1 {
-  margin-bottom: 1rem;
-  font-size: clamp(2.5rem, 4.5vw, 4.6rem);
+.interior-hero .page-hero-content {
+  display: grid;
+  grid-template-columns: minmax(0, 1.15fr) minmax(0, 1fr);
+  padding-block: clamp(2.5rem, 5vw, 4.5rem);
 }
-.storefront-copy > p:not(.eyebrow) {
+.interior-hero .page-hero-content > * { grid-column: 2; min-width: 0; }
+.interior-hero h1 {
+  font-size: clamp(2.75rem, 4.4vw, 4.5rem);
+  margin-bottom: 1.15rem;
+}
+.interior-hero .page-hero-content > p:not(.eyebrow) {
+  color: white;
+  margin: 0;
   max-width: 42ch;
-  margin-bottom: 0;
-  color: #f8f3eb;
 }
-@media (min-width: 900px) {
-  .home-hero-card {
-    /* Evita que la tarjeta exceda una pantalla de sobremesa baja,
-       respetando siempre sus proporciones originales. */
-    max-width: min(1180px, max(680px, calc((100svh - 170px) * 1.75)));
+.interior-hero--pastry { --hero-position: center 57%; }
+
+/* Las fotos verticales o cuadradas requieren un encuadre propio. Conservamos
+   el expositor (incluidas las tres filas de panes) y el toldo de la fachada;
+   la imagen se funde con el fondo oscuro, en vez de estirarse o recortarse
+   hasta convertirse en una franja. */
+.interior-hero--framed {
+  --photo-width: min(65%, calc(var(--hero-height) * 1.18));
+  --photo-left: max(0px, calc((100% - 1480px) / 2));
+}
+.interior-hero--framed .interior-hero-image {
+  inset: 0 auto 0 var(--photo-left);
+  width: var(--photo-width);
+  mask-image: linear-gradient(90deg, #000 0%, #000 83%, transparent 100%);
+}
+.interior-hero--framed::after {
+  background: linear-gradient(90deg, transparent 0%, transparent 43%, #32151233 52%, #321512 75%);
+}
+.interior-hero--bread {
+  --photo-width: min(62%, calc(var(--hero-height) * .96));
+  --hero-position: center 76%;
+  --hero-mobile-ratio: 24 / 25;
+}
+.interior-hero--storefront {
+  --hero-position: center top;
+}
+@media (min-width: 1481px) {
+  .interior-hero--framed .interior-hero-image {
+    mask-image: linear-gradient(90deg, transparent 0%, #000 8%, #000 83%, transparent 100%);
   }
 }
-@media (max-width: 760px) {
-  .home-hero-content,
-  .storefront-hero-inner {
+@media (max-width: 860px) {
+  .interior-hero { display: block; min-height: 0; }
+  .interior-hero .interior-hero-image {
+    position: relative;
+    inset: auto;
+    width: 100%;
+    height: auto;
+    aspect-ratio: var(--hero-mobile-ratio);
+    max-height: 460px;
+    mask-image: none;
+  }
+  .interior-hero--bread .interior-hero-image { max-height: none; }
+  .interior-hero::after { display: none; }
+  .interior-hero .page-hero-content { display: block; padding-block: 2rem 2.5rem; }
+  .interior-hero h1 { font-size: clamp(2.3rem, 7vw, 3.7rem); }
+  .home-hero-inner {
     grid-template-columns: 1fr;
-    gap: 1.25rem;
+    max-width: 680px;
+    gap: 1.8rem;
+    padding-block: 1.6rem 2.6rem;
   }
-  .storefront-hero-inner {
-    gap: 0;
-  }
-  .home-hero-content {
-    padding-block: 1.8rem 2.5rem;
-  }
-  .storefront-copy {
-    padding: 1.8rem 16px 2.5rem;
-  }
-  .storefront-copy h1 {
-    font-size: clamp(2.35rem, 7.5vw, 3.5rem);
-  }
-  .home-hero h1 {
-    font-size: clamp(2.3rem, 7.5vw, 3.5rem);
-  }
+  .home-hero-card { grid-row: 1; }
+  .home-hero h1 { font-size: clamp(2.45rem, 8.5vw, 3.7rem); }
 }
 @media (max-width: 400px) {
-  .home-hero-caption {
-    font-size: .7rem;
-  }
+  .home-hero-inner { gap: 1.4rem; }
+  .home-hero-caption { font-size: .73rem; }
+}
+
+/* Nosotros: se conserva la fotografía completa, incluido el rostro y el
+   distintivo que sostiene la persona. Las proporciones son las originales. */
+.about-portrait.single-feature-image {
+  width: min(calc(100% - 48px), 960px);
+  height: auto;
+  margin-top: clamp(2rem, 4vw, 3rem);
+  border: 1px solid var(--line);
+  border-radius: .65rem;
+  background: var(--cream);
+  box-shadow: 0 12px 35px #29251f12;
+}
+.about-portrait.single-feature-image img {
+  width: 100%;
+  height: auto;
+  object-fit: contain;
+}
+@media (max-width: 640px) {
+  .about-portrait.single-feature-image { width: calc(100% - 32px); }
 }
