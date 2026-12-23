@@ -14,7 +14,7 @@ la-hornera-de-mario/
 │   ├── cafeteria.html
 │   └── visitanos.html
 └── assets/
-    ├── css/ (main.css, pages.css, cafeteria.css, portadas.css, visitanos.css)
+    ├── css/ (main.css, pages.css, cafeteria.css, panaderia.css, portadas.css, visitanos.css)
     ├── js/ (main.js, cafeteria.js)
     └── images/ (imágenes reemplazables)
 ```
@@ -63,7 +63,10 @@ Consejo: conserva siempre una copia de las imágenes originales y usa fotos prop
 
 ## Galerías preparadas de panadería y cafetería
 
-La galería de panadería dispone de tarjetas de muestra. Guarda sus fotos en `assets/images/panaderia/` y sustituye los archivos y títulos de las tarjetas correspondientes.
+### Panadería
+- Portada: `assets/images/panaderia.jpg`. Se utiliza la foto real sin texto encima; el encuadre se controla con `aspect-ratio` y `object-position` en `assets/css/panaderia.css`. Si cambias la foto, revisa sus dimensiones y el texto alternativo en `pages/panaderia.html`.
+- Proveedores y días de suministro: se editan en `pages/panaderia.html`; los logotipos se guardan en `assets/images/panaderia/proveedor-prado.jpg` y `assets/images/panaderia/proveedor-jesus-heras.jpg`. Son muestras obtenidas de las páginas oficiales ([Prado](https://www.facebook.com/panaderiaprado/), [Jesús Heras](https://www.panaderiajesusheras.es/)); antes de publicar en producción, confirma con los proveedores el uso de sus logotipos y sustitúyelos por los archivos originales si los facilitan.
+- Encargos: el enlace de WhatsApp incluye un mensaje preparado con día de recogida, tipo de pan y cantidad; el enlace telefónico utiliza el mismo número que Visítanos. Si cambia el número, actualiza ambos HTML. Los SVG de la antigua galería se conservan en el repositorio, pero ya no se muestran.
 
 ### Cafetería
 - Portada: `assets/images/cafeteria.jpg`.
