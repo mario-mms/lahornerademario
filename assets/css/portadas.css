@@ -1,0 +1,126 @@
+/* Portadas del inicio, Nosotros y Visítanos; sin modificar las demás páginas. */
+
+/* La tarjeta del local se muestra completa, sin degradados ni texto encima. */
+.home-hero {
+  color: var(--cream);
+  background: #65120f;
+  padding-top: clamp(.8rem, 2.4vw, 2rem);
+}
+.home-hero-card {
+  width: min(calc(100% - 32px), 1180px);
+  margin: 0 auto;
+}
+.home-hero-card img {
+  display: block;
+  width: 100%;
+  height: auto;
+  border: 1px solid #d9b47c52;
+  border-radius: .35rem;
+}
+.home-hero-caption {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: .35rem 1rem;
+  padding-top: .5rem;
+  color: #ead8bd;
+  font-size: .75rem;
+}
+.home-hero-caption a {
+  text-decoration: underline;
+  text-underline-offset: .2em;
+}
+.home-hero-content {
+  display: grid;
+  grid-template-columns: minmax(0, 1.05fr) minmax(0, .95fr);
+  gap: clamp(1.5rem, 4vw, 4rem);
+  align-items: center;
+  padding-block: clamp(2rem, 4vw, 3.5rem);
+}
+.home-hero h1 {
+  font-size: clamp(2.4rem, 4.3vw, 4.1rem);
+  margin: 0;
+}
+.home-hero .hero-intro {
+  margin: 0 0 1.25rem;
+  color: #f8f3eb;
+}
+.home-hero-caption a:focus-visible,
+.home-hero .hero-actions a:focus-visible {
+  outline: 3px solid var(--gold);
+  outline-offset: 4px;
+}
+
+/* Fachada común: recortar únicamente parte del pavimento, nunca el toldo.
+   El texto vive en una columna independiente y no se superpone a la foto. */
+.storefront-hero {
+  background: var(--accent-dark);
+  color: var(--cream);
+}
+.storefront-hero-inner {
+  display: grid;
+  grid-template-columns: minmax(0, 1.25fr) minmax(0, 1fr);
+  max-width: 1480px;
+  margin-inline: auto;
+  align-items: center;
+}
+.storefront-photo {
+  overflow: hidden;
+  min-width: 0;
+}
+.storefront-photo img {
+  display: block;
+  width: 100%;
+  height: auto;
+  aspect-ratio: 4 / 3;
+  object-fit: cover;
+  object-position: center top;
+}
+.storefront-copy {
+  padding: clamp(2rem, 4.5vw, 5rem);
+  min-width: 0;
+}
+.storefront-copy h1 {
+  margin-bottom: 1rem;
+  font-size: clamp(2.5rem, 4.5vw, 4.6rem);
+}
+.storefront-copy > p:not(.eyebrow) {
+  max-width: 42ch;
+  margin-bottom: 0;
+  color: #f8f3eb;
+}
+@media (min-width: 900px) {
+  .home-hero-card {
+    /* Evita que la tarjeta exceda una pantalla de sobremesa baja,
+       respetando siempre sus proporciones originales. */
+    max-width: min(1180px, max(680px, calc((100svh - 170px) * 1.75)));
+  }
+}
+@media (max-width: 760px) {
+  .home-hero-content,
+  .storefront-hero-inner {
+    grid-template-columns: 1fr;
+    gap: 1.25rem;
+  }
+  .storefront-hero-inner {
+    gap: 0;
+  }
+  .home-hero-content {
+    padding-block: 1.8rem 2.5rem;
+  }
+  .storefront-copy {
+    padding: 1.8rem 16px 2.5rem;
+  }
+  .storefront-copy h1 {
+    font-size: clamp(2.35rem, 7.5vw, 3.5rem);
+  }
+  .home-hero h1 {
+    font-size: clamp(2.3rem, 7.5vw, 3.5rem);
+  }
+}
+@media (max-width: 400px) {
+  .home-hero-caption {
+    font-size: .7rem;
+  }
+}

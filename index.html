@@ -12,6 +12,7 @@
     <link rel="icon" href="assets/images/logo-hornera.jpg" type="image/jpeg" />
     <link rel="stylesheet" href="assets/css/main.css" />
     <link rel="stylesheet" href="assets/css/pages.css" />
+    <link rel="stylesheet" href="assets/css/portadas.css" />
     <script src="assets/js/main.js" defer></script>
   </head>
   <body>
@@ -53,25 +54,37 @@
       </header>
     </div>
     <main id="contenido">
-      <section class="hero">
-        <div class="hero-image"></div>
-        <div class="hero-shade"></div>
-        <div class="container hero-content">
-          <p class="eyebrow eyebrow-light">Un pequeño placer, cada día</p>
-          <h1>La vida sabe<br /><em>mejor con algo dulce.</em></h1>
-          <p class="hero-intro">
-            Pastelería hecha con mimo, pan recién hecho y ese café que siempre
-            apetece. Te esperamos en Guardo.
-          </p>
-          <div class="hero-actions">
-            <a class="button button-light" href="pages/pasteleria.html"
-              >Descubrir la pastelería <span>↗</span></a
-            ><a class="text-link text-link-light" href="pages/visitanos.html"
-              >Cómo llegar</a
-            >
+      <section class="home-hero" aria-labelledby="home-title">
+        <figure class="home-hero-card">
+          <img
+            src="assets/images/principal.jpg"
+            width="1600"
+            height="913"
+            alt="Tarjeta de La Hornera de Mario: pastelería, panadería, cafetería y bar. Instagram @pasteleria.lahornera, teléfono 641 232 108, Plaza La Fuente s/n, Guardo, Palencia."
+            fetchpriority="high"
+            decoding="async"
+          />
+          <figcaption class="home-hero-caption">
+            <span>Hecho para disfrutar</span>
+            <a href="assets/images/principal.jpg" target="_blank" rel="noopener noreferrer">Ampliar tarjeta <span aria-hidden="true">↗</span></a>
+          </figcaption>
+        </figure>
+        <div class="container home-hero-content">
+          <div>
+            <p class="eyebrow eyebrow-light">Un pequeño placer, cada día</p>
+            <h1 id="home-title">La vida sabe <em>mejor con algo dulce.</em></h1>
+          </div>
+          <div>
+            <p class="hero-intro">
+              Pastelería hecha con mimo, pan recién hecho y ese café que siempre
+              apetece. Te esperamos en Guardo.
+            </p>
+            <div class="hero-actions">
+              <a class="button button-light" href="pages/pasteleria.html">Descubrir la pastelería <span aria-hidden="true">↗</span></a>
+              <a class="text-link text-link-light" href="pages/visitanos.html">Cómo llegar</a>
+            </div>
           </div>
         </div>
-        <div class="hero-note">Hecho para disfrutar</div>
       </section>
       <section class="section-space">
         <div class="container intro-grid">
