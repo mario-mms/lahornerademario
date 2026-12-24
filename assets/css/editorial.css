@@ -1,0 +1,97 @@
+/* Diseño editorial de Nosotros y Pastelería. No cambia la base compartida. */
+.about-page .button-dark { background: var(--accent-dark); }
+.about-page .button-dark:hover { background: var(--accent); }
+.about-page h1 em, .about-page h2 em, .pastry-section h2 em { color: var(--accent); }
+.about-page figure, .pastry-page figure { margin: 0; min-width: 0; }
+.about-page .button:focus-visible, .pastry-page a:focus-visible, .pastry-dialog button:focus-visible {
+  outline: 3px solid var(--accent); outline-offset: 4px;
+}
+.about-editorial-hero {
+  background: linear-gradient(115deg, var(--paper), var(--cream) 65%, #f0e2d0);
+  border-bottom: 1px solid var(--line);
+}
+.about-editorial-grid {
+  display: grid; grid-template-columns: minmax(0, .9fr) minmax(0, 1.1fr);
+  align-items: center; gap: clamp(2rem, 6vw, 6rem); padding-block: clamp(3rem, 6vw, 6.5rem);
+}
+.about-editorial-copy h1 { font-size: clamp(3rem, 5vw, 5.2rem); margin-bottom: 1.35rem; }
+.about-editorial-copy p:not(.eyebrow), .about-story-copy p:not(.eyebrow) { color: var(--muted); max-width: 48ch; }
+.about-editorial-copy .button, .about-story-copy .button { margin-top: .8rem; }
+.about-editorial-portrait {
+  padding: clamp(.45rem, .85vw, .75rem); background: var(--paper);
+  border: 1px solid var(--line); box-shadow: 0 14px 36px #4e291e14;
+  align-self: center;
+}
+.about-editorial-portrait img { width: 100%; height: auto; object-fit: contain; }
+.about-editorial-story { padding-block: clamp(3rem, 6vw, 6rem); scroll-margin-top: 9rem; }
+.about-story-grid { display: grid; grid-template-columns: minmax(0, .78fr) minmax(0, 1.22fr); gap: clamp(2rem, 6vw, 6rem); align-items: center; }
+.about-story-photo { max-width: 470px; background: var(--cream); overflow: hidden; }
+.about-story-photo img { width: 100%; height: auto; aspect-ratio: 4 / 5; object-fit: cover; object-position: center 52%; }
+.about-story-copy h2 { font-size: clamp(2.4rem, 4vw, 3.9rem); }
+
+/* Pastelería: alternancia de fondos, fotografías reales y pies de foto sencillos. */
+.pastry-section { padding-block: clamp(2.8rem, 5.2vw, 5rem); }
+.pastry-section--soft { background: var(--cream); }
+.pastry-section-heading { align-items: end; gap: 1.4rem; margin-bottom: clamp(1.35rem, 2.8vw, 2.2rem); }
+.pastry-section-heading h2 { font-size: clamp(2.3rem, 4vw, 3.6rem); }
+.pastry-section-heading > p { max-width: 34ch; font-size: .92rem; }
+.pastry-grid { display: grid; gap: clamp(1.15rem, 2.5vw, 2.1rem) clamp(.85rem, 1.8vw, 1.5rem); grid-template-columns: repeat(3, minmax(0, 1fr)); }
+.pastry-grid--4 { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+.pastry-photo-link { display: block; position: relative; overflow: hidden; background: #e8dfd3; aspect-ratio: 4 / 3; }
+.pastry-photo-link img { width: 100%; height: 100%; object-fit: cover; object-position: center var(--photo-y,50%); transition: transform .35s ease; }
+.pastry-photo-link:hover img { transform: scale(1.035); }
+.pastry-enlarge { display: grid; place-items: center; position: absolute; right: .6rem; bottom: .6rem; width: 36px; height: 36px; border-radius: 50%; color: var(--ink); background: #fffdf9ed; box-shadow: 0 1px 5px #29251f30; }
+.pastry-photo figcaption { margin-top: .55rem; font-family: var(--display); font-size: clamp(1.05rem, 1.7vw, 1.4rem); line-height: 1.3; }
+.pastry-order { display: grid; grid-template-columns: 1fr 1fr; background: var(--accent-dark); color: var(--paper); }
+.pastry-order-photo { min-width: 0; min-height: 340px; }
+.pastry-order-photo img { width: 100%; height: 100%; object-fit: cover; object-position: center 56%; }
+.pastry-order-copy { align-self: center; padding: clamp(2.5rem, 5vw, 5.5rem); }
+.pastry-order-copy h2 { color: var(--paper); font-size: clamp(2.35rem, 4vw, 3.75rem); }
+.pastry-order-copy p:not(.eyebrow) { max-width: 45ch; color: #f0ded0; margin-bottom: 1.6rem; }
+.pastry-order-actions { display: flex; flex-wrap: wrap; align-items: center; gap: 1rem 1.5rem; }
+.pastry-order .button:focus-visible, .pastry-order .text-link:focus-visible { outline-color: var(--gold); }
+
+/* Visor nativo: el enlace a cada archivo sigue funcionando sin JavaScript. */
+.pastry-dialog { width: min(94vw, 960px); max-width: none; max-height: 93vh; border: 0; border-radius: .6rem; padding: .8rem; background: var(--paper); color: var(--ink); box-shadow: 0 18px 70px #0005; overflow: auto; }
+.pastry-dialog::backdrop { background: #201510dc; }
+.pastry-dialog-bar { display: flex; align-items: center; justify-content: space-between; gap: 1rem; padding: .2rem .2rem .8rem; }
+.pastry-dialog-bar p { margin: 0; font-family: var(--display); font-size: 1.2rem; line-height: 1.3; }
+.pastry-dialog button { border: 1px solid var(--line); background: var(--paper); color: var(--ink); font: inherit; cursor: pointer; }
+.pastry-dialog-close { flex-shrink: 0; padding: .45rem .7rem; border-radius: .35rem; }
+.pastry-dialog-close span { font-size: 1.35rem; margin-left: .35rem; }
+.pastry-dialog-view { display: grid; grid-template-columns: 44px minmax(0,1fr) 44px; align-items: center; gap: .45rem; }
+.pastry-dialog-view img { width: 100%; max-height: min(70vh, 760px); object-fit: contain; margin: auto; }
+.pastry-dialog .pastry-dialog-arrow { width: 44px; min-height: 48px; border-radius: .35rem; font-size: 2rem; line-height: 1; }
+.pastry-dialog-count { margin: .55rem 0 0; text-align: center; color: var(--muted); font-size: .85rem; }
+
+@media (max-width: 860px) {
+  .about-editorial-grid, .about-story-grid { grid-template-columns: 1fr; gap: 1.8rem; max-width: 680px; }
+  .about-editorial-grid { padding-block: 2rem 3rem; }
+  .about-editorial-portrait { grid-row: 1; }
+  .about-editorial-copy h1 { font-size: clamp(2.65rem, 8vw, 4.2rem); }
+  .about-story-photo { max-width: none; width: min(100%, 440px); }
+  .about-story-photo img { aspect-ratio: 4 / 5; }
+  .pastry-grid--4 { grid-template-columns: repeat(2, minmax(0,1fr)); }
+  .pastry-order { grid-template-columns: 1fr; }
+  .pastry-order-photo { min-height: 0; }
+  .pastry-order-photo img { height: auto; max-height: 480px; aspect-ratio: 4 / 3; }
+}
+@media (max-width: 640px) {
+  .pastry-grid { grid-template-columns: repeat(2, minmax(0,1fr)); gap: 1.3rem .85rem; }
+  .pastry-section-heading { align-items: start; gap: .55rem; }
+  .pastry-section-heading > p { margin: 0; }
+  .pastry-section-heading h2 { font-size: clamp(2rem, 7.5vw, 3rem); }
+  .pastry-enlarge { width: 29px; height: 29px; right: .4rem; bottom: .4rem; }
+  .pastry-enlarge svg { width: 15px; height: 15px; }
+  .pastry-order-copy { padding: 2.4rem 1rem 3rem; }
+  .pastry-dialog { padding: .55rem; }
+  .pastry-dialog-view { grid-template-columns: 36px minmax(0,1fr) 36px; gap: .25rem; }
+  .pastry-dialog .pastry-dialog-arrow { width: 36px; }
+  .pastry-dialog-bar p { font-size: 1.05rem; }
+}
+@media (max-width: 360px) {
+  .about-editorial-copy h1 { font-size: 2.45rem; }
+  .pastry-photo figcaption { font-size: 1rem; }
+}
+
+.site-nav a[aria-current="page"] { color: var(--accent); text-decoration: underline; text-underline-offset: .4rem; }

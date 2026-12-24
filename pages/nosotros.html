@@ -3,7 +3,7 @@
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
-    <meta name="description" content="Conoce La Hornera de Mario." />
+    <meta name="description" content="Conoce La Hornera de Mario, nuestra pastelería, panadería y cafetería en Guardo, y el trabajo que hay detrás de cada dulce." />
     <meta name="theme-color" content="#811915" />
     <title>Nosotros | La Hornera de Mario</title>
     <link
@@ -13,7 +13,7 @@
     />
     <link rel="stylesheet" href="../assets/css/main.css" />
     <link rel="stylesheet" href="../assets/css/pages.css" />
-    <link rel="stylesheet" href="../assets/css/portadas.css?v=20261223-3" />
+    <link rel="stylesheet" href="../assets/css/editorial.css?v=20261224-1" />
     <script src="../assets/js/main.js" defer></script>
   </head>
   <body>
@@ -45,7 +45,7 @@
           </button>
           <nav class="site-nav" id="site-nav" aria-label="Navegación principal">
             <a href="../index.html">Inicio</a>
-            <a href="../pages/nosotros.html">Nosotros</a>
+            <a href="../pages/nosotros.html" aria-current="page">Nosotros</a>
             <a href="../pages/pasteleria.html">Pastelería</a>
             <a href="../pages/panaderia.html">Panadería</a>
             <a href="../pages/cafeteria.html">Cafetería</a>
@@ -54,43 +54,32 @@
         </div>
       </header>
     </div>
-    <main id="contenido">
-      <section class="page-hero interior-hero interior-hero--about" aria-labelledby="about-title">
-  <img class="interior-hero-image" src="../assets/images/hornera.webp" alt="Fachada de La Hornera de Mario, con el toldo granate y la entrada del local" width="1280" height="1250" fetchpriority="high" decoding="async">
-  <div class="page-hero-content container">
-    <p class="eyebrow eyebrow-light">Nosotros</p>
-    <h1 id="about-title">El gusto por las cosas <em>bien hechas.</em></h1>
-    <p>Un lugar para disfrutar de los pequeños placeres, compartir y volver.</p>
-  </div>
-</section>
-      <section class="page-section">
-        <div class="container story-grid">
-          <div>
-            <p class="eyebrow">La Hornera de Mario</p>
-            <h2>Nosotros con un toque de <em>dulzura.</em></h2>
+    <main id="contenido" class="about-page">
+      <section class="about-editorial-hero" aria-labelledby="about-title">
+        <div class="container about-editorial-grid">
+          <div class="about-editorial-copy">
+            <p class="eyebrow">La Hornera de Mario · Guardo</p>
+            <h1 id="about-title">El gusto por las cosas <em>bien hechas.</em></h1>
+            <p>Un negocio cercano, con pasión por la pastelería y los pequeños momentos que acompañan nuestro día a día.</p>
+            <a class="button button-dark" href="#nuestro-dia-a-dia">Conócenos <span aria-hidden="true">→</span></a>
           </div>
-          <div>
-            <p>
-              Creemos que una buena pastelería es mucho más que algo dulce: son
-              momentos que se comparten, detalles que sorprenden y aromas que
-              hacen que quieras quedarte un poquito más. Personaliza este texto
-              con la historia real del negocio y sus valores.
-            </p>
-            <p class="content-note">
-              Sustituye este texto por información real del negocio antes de
-              publicar.
-            </p>
-            <a class="button button-dark" href="visitanos.html"
-              >Ven a conocernos ↗</a
-            >
-          </div>
+          <figure class="about-editorial-portrait">
+            <img src="../assets/images/nosotros.jpg" alt="Una persona de La Hornera de Mario junto al mostrador, con el distintivo Montaña Palentina" width="1600" height="1200" fetchpriority="high" decoding="async">
+          </figure>
         </div>
-        <div class="container single-feature-image about-portrait">
-          <img
-            src="../assets/images/nosotros.jpg"
-            alt="Una persona de La Hornera de Mario junto al mostrador, con el distintivo Montaña Palentina"
-            width="1600" height="1200" loading="lazy" decoding="async"
-          />
+      </section>
+      <section class="about-editorial-story" id="nuestro-dia-a-dia" aria-labelledby="about-story-title">
+        <div class="container about-story-grid">
+          <figure class="about-story-photo">
+            <img src="../assets/images/nosotros/obrador.webp" alt="Una persona preparando una elaboración en la mesa del obrador" width="691" height="1500" loading="lazy" decoding="async">
+          </figure>
+          <div class="about-story-copy">
+            <p class="eyebrow">Nuestro día a día</p>
+            <h2 id="about-story-title">Detrás de cada dulce, <em>mucho trabajo.</em></h2>
+            <p>Queremos que cada visita a La Hornera sea una buena experiencia, desde el trato cercano hasta el cuidado en nuestros productos.</p>
+            <p>En Guardo, un lugar para llevarte algo rico a casa o disfrutar de un rato en nuestra cafetería.</p>
+            <a class="button button-dark" href="visitanos.html">Ven a visitarnos <span aria-hidden="true">↗</span></a>
+          </div>
         </div>
       </section>
     </main>

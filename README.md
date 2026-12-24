@@ -31,7 +31,7 @@ la-hornera-de-mario/
 - `assets/images/`: sustituye los SVG de muestra por fotos reales.
 
 ## Cambiar imágenes
-Sustituye los archivos de `assets/images/` manteniendo sus nombres y extensiones para no tocar el código. Si vas a usar JPG o WebP, actualiza también las rutas en HTML y CSS. Para el catálogo de pastelería, las fotos están en `assets/images/productos/`.
+Sustituye los archivos de `assets/images/` manteniendo sus nombres y extensiones para no tocar el código. Si vas a usar JPG o WebP, actualiza también las rutas en HTML y CSS. Para la galería de pastelería, las fotos están en `assets/images/pasteleria/fotos/`.
 
 ## Antes de publicar
 Confirma dirección, horarios, teléfono y redes. Cambia todas las imágenes de muestra por fotografías autorizadas del negocio. Añade aviso de privacidad y páginas legales si corresponden.
@@ -43,20 +43,20 @@ Esta versión es informativa y estática: no incluye todavía reservas, inventar
 **Logo oficial:** se ha incorporado el archivo `assets/images/logo-hornera.jpg`, proporcionado por el negocio, en la cabecera y el pie de todas las páginas. La paleta se ha ajustado al granate y dorado de la primera propuesta.
 
 
-## Galería de fotos preparada
-La página `pages/pasteleria.html` incluye 12 tarjetas de productos listas para personalizar, además de la tarjeta de contacto. Cada tarjeta tiene su propia imagen provisional. Puedes cambiar títulos, descripciones y fotos sin rehacer el diseño.
+## Galería de Pastelería
+La página `pages/pasteleria.html` utiliza fotografías del negocio agrupadas en vitrina, tartas, bollería y pastas, temporada y encargos. En escritorio se muestran tres o cuatro columnas y en móviles dos. Las fotos se pueden ampliar pulsando sobre ellas (flechas para cambiar de imagen, Escape para cerrar). La galería funciona también sin JavaScript como enlaces a las fotos.
 
-### Cómo poner una foto real
-1. Copia la foto a `assets/images/productos/` (por ejemplo, `tarta-queso-01.jpg`).
-2. Abre `pages/pasteleria.html` y busca el nombre de la tarjeta (por ejemplo `Tartas`).
-3. En la etiqueta `<img>` de esa tarjeta, cambia la ruta actual por `../assets/images/productos/tarta-queso-01.jpg`.
-4. Cambia también el texto `alt` para describir la foto (por ejemplo `Tarta de queso artesanal`).
-5. Guarda y recarga la web. No hace falta tocar el CSS.
+### Añadir una fotografía propia
+1. Convierte la fotografía a WebP, con el lado mayor de unos 1250 px y una calidad de alrededor de 79. Conserva el original fuera del sitio web.
+2. Sube el archivo a la subcarpeta adecuada de `assets/images/pasteleria/fotos/`: `vitrina`, `tartas`, `bolleria`, `temporada` o `encargos`.
+3. En `pages/pasteleria.html`, copia un bloque `<figure class="pastry-photo">` de la sección correspondiente. Actualiza la ruta en el enlace y la imagen, las dimensiones reales, `alt`, `aria-label`, `data-caption` y el texto de `<figcaption>`.
+4. Si necesitas ajustar el recorte de la miniatura, cambia `--photo-y` (0% arriba, 100% abajo). El visor muestra la imagen completa.
+5. Evita repetir fotografías entre las galerías y no publiques nombres de clientes sin permiso. Actualiza los productos de temporada según disponibilidad.
 
-Las tarjetas iniciales usan ilustraciones provisionales, no fotografías reales. En `assets/images/productos/fotos/` hay notas para ayudarte a organizar las fotos. Esa carpeta sirve para organizar; las imágenes no se añaden solas a la web.
+Los estilos de Pastelería y Nosotros están en `assets/css/editorial.css`; el visor se controla desde `assets/js/pasteleria.js`. Los SVG y las notas antiguas se mantienen en el repositorio, pero ya no se muestran en la galería.
 
 ### Fotos en las demás páginas
-Las páginas de pastelería, panadería, cafetería, nosotros y visítanos utilizan fotografías reales de portada. Para sustituirla, guarda la foto en `assets/images/` y cambia el `src` de la etiqueta `<img>` correspondiente en el HTML de esa página. Las portadas interiores utilizan una etiqueta `<img class="interior-hero-image">`; actualiza `src`, dimensiones y `alt` cuando cambies la foto.
+Las páginas interiores utilizan fotografías reales de portada. En Pastelería, Panadería, Cafetería y Visítanos se usa una imagen `interior-hero-image`; Nosotros tiene un retrato completo en un diseño dividido. Actualiza `src`, dimensiones y `alt` cuando cambies una foto.
 
 Consejo: conserva siempre una copia de las imágenes originales y usa fotos propias del negocio con permiso para publicarlas.
 
@@ -97,9 +97,9 @@ Consulta `SECURITY.md`. Activa HTTPS en Settings → Pages, protege tu cuenta Gi
 - El correo figura en el enlace `mailto:` y en el texto de su tarjeta. El enlace y el nombre de usuario de Instagram también se pueden editar en el mismo HTML.
 - Los estilos de las tarjetas y el mapa están en `assets/css/visitanos.css`.
 - Portada de Inicio: `assets/images/principal.jpg`. Se muestra completa; si cambias la tarjeta, actualiza sus dimensiones y texto alternativo en `index.html`.
-- Portadas de Nosotros y Visítanos: ambas utilizan `assets/images/hornera.webp`. Sustituye ese archivo para cambiar las dos a la vez; revisa las dimensiones y los textos alternativos de sus etiquetas `<img>` si cambia la fotografía. Las portadas interiores de Cafetería, Pastelería, Panadería, Nosotros y Visítanos comparten los estilos de `assets/css/portadas.css`. Cada clase `.interior-hero--…` ajusta el encuadre de su foto. La portada del Inicio conserva un diseño propio con la tarjeta completa sobre fondo crema.
+- Portada de Visítanos: `assets/images/hornera.webp` (fachada). Nosotros utiliza `assets/images/nosotros.jpg` (retrato completo) y `assets/images/nosotros/obrador.webp` (foto del trabajo). Los estilos de Nosotros están en `assets/css/editorial.css`. Cafetería, Pastelería, Panadería y Visítanos comparten `assets/css/portadas.css` para el encuadre de sus portadas. Inicio mantiene la tarjeta completa sobre fondo crema.
 - El favicon utiliza `assets/images/logo-hornera.jpg`. Si se cambia el logotipo, actualiza esa imagen o la referencia del favicon en todas las páginas.
 - Las imágenes de productos de pastelería están en `assets/images/pasteleria/`.
 - La ubicación enlazada en Google Maps es el enlace compartido proporcionado. El mapa incrustado utiliza la URL de Google Maps construida a partir de ese enlace; verifica visualmente la ubicación tras publicar, ya que Google puede cambiar el comportamiento de las URL compartidas.
 
-- Portada de Pastelería: `assets/images/pasteleria.jpg`. La foto de la persona en Nosotros utiliza `assets/images/nosotros.jpg` y se muestra completa, sin recortes.
+- Portada de Pastelería: `assets/images/pasteleria/portada.webp`, versión optimizada de la fotografía de vitrina. La foto de la persona en Nosotros se muestra completa, sin recortes. El enlace de WhatsApp de encargos de Pastelería está en `pages/pasteleria.html`; actualízalo si cambia el número.
