@@ -14,3 +14,23 @@
     element.textContent = new Date().getFullYear();
   });
 })();
+
+/* Aparición progresiva compartida. Una sola observación por elemento; sin
+   scroll listeners, dependencias, ni contenido oculto antes de la animación. */
+(() => {
+  if (!("IntersectionObserver" in window) || !window.matchMedia ||
+      window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+  const elements = document.querySelectorAll("[data-reveal]");
+  if (!elements.length) return;
+  const observer = new IntersectionObserver((entries) => {
+    for (const entry of entries) {
+      if (!entry.isIntersecting) continue;
+      entry.target.classList.add("is-revealed");
+      observer.unobserve(entry.target);
+    }
+  }, { threshold: 0.01, rootMargin: "0px 0px -24px 0px" });
+  // No animar contenido que ya está visible al abrir o restaurar la página.
+  for (const element of elements) {
+    if (element.getBoundingClientRect().top >= window.innerHeight) observer.observe(element);
+  }
+})();

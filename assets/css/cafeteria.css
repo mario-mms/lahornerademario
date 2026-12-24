@@ -224,13 +224,3 @@ html:has(.cafe-menu-dialog[open]) {
     padding: .35rem;
   }
 }
-/* Animación progresiva al entrar en pantalla: nunca oculta el contenido sin JS. */
-@media (prefers-reduced-motion: no-preference) {
-  .cafe-revealed {
-    animation: cafe-reveal .6s ease-out both;
-  }
-  @keyframes cafe-reveal {
-    from { opacity: .65; transform: translateY(14px); }
-    to { opacity: 1; transform: translateY(0); }
-  }
-}

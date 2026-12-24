@@ -9,11 +9,11 @@
     />
     <meta name="theme-color" content="#811915" />
     <title>Pastelería artesanal en Guardo | La Hornera de Mario</title>
-    <link rel="icon" href="assets/images/logo-hornera.jpg" type="image/jpeg" />
-    <link rel="stylesheet" href="assets/css/main.css" />
+    <link rel="icon" href="assets/images/optimizadas/favicon-96.png" type="image/png" />
+    <link rel="stylesheet" href="assets/css/main.css?v=20261224-dev1" />
     <link rel="stylesheet" href="assets/css/pages.css" />
     <link rel="stylesheet" href="assets/css/portadas.css?v=20261223-3" />
-    <script src="assets/js/main.js" defer></script>
+    <script src="assets/js/main.js?v=20261224-dev1" defer></script>
   </head>
   <body>
     <a class="skip-link" href="#contenido">Saltar al contenido</a>
@@ -25,10 +25,9 @@
         <div class="container header-inner">
           <a class="brand" href="index.html">
             <img
-              src="assets/images/logo-hornera.jpg"
+              src="assets/images/optimizadas/logo-320.webp"
               alt="Logotipo de La Hornera de Mario"
-              class="brand-logo"
-            />
+              class="brand-logo" width="320" height="320" decoding="async" />
             <span
               ><strong>La Hornera de Mario</strong
               ><small>Pastelería · Panadería · Cafetería</small></span
@@ -56,7 +55,7 @@
     <main id="contenido">
       <section class="home-hero" aria-labelledby="home-title">
         <div class="container home-hero-inner">
-          <div class="home-hero-content">
+          <div class="home-hero-content" data-motion-hero>
             <p class="eyebrow">Un pequeño placer, cada día</p>
             <h1 id="home-title">La vida sabe <em>mejor con algo dulce.</em></h1>
             <p class="hero-intro">
@@ -69,14 +68,14 @@
             </div>
           </div>
           <figure class="home-hero-card">
-            <img src="assets/images/principal.jpg" width="1600" height="913"
+            <img src="assets/images/optimizadas/tarjeta-1280.webp" width="1280" height="730"
               alt="Tarjeta de La Hornera de Mario: pastelería, panadería, cafetería y bar. Instagram @pasteleria.lahornera, teléfono 641 232 108, Plaza La Fuente s/n, Guardo, Palencia."
-              fetchpriority="high" decoding="async">
+              fetchpriority="high" decoding="async" srcset="assets/images/optimizadas/tarjeta-760.webp 760w, assets/images/optimizadas/tarjeta-1280.webp 1280w" sizes="(max-width: 640px) calc(100vw - 32px), (max-width: 860px) calc(100vw - 48px), (max-width: 1228px) 50vw, 600px">
           </figure>
         </div>
       </section>
       <section class="section-space">
-        <div class="container intro-grid">
+        <div class="container intro-grid" data-reveal>
           <div>
             <p class="eyebrow">Bienvenidos a nuestra casa</p>
             <h2>Tradición, sabor<br />y un toque de <em>dulzura.</em></h2>
@@ -95,7 +94,7 @@
       </section>
       <section class="categories-section section-space">
         <div class="container">
-          <div class="section-heading">
+          <div class="section-heading" data-reveal>
             <div>
               <p class="eyebrow">Nuestros sabores</p>
               <h2>Algo rico te está <em>esperando.</em></h2>
@@ -108,33 +107,30 @@
             <a
               class="category-card category-card-large"
               href="pages/pasteleria.html"
-              ><img
-                src="assets/images/pasteleria.jpg"
+               data-reveal><img
+                src="assets/images/optimizadas/vitrina-inicio-760.webp"
                 alt="Pastelería"
-                loading="lazy"
-              /><span class="category-overlay"></span
+                loading="lazy" width="760" height="570" decoding="async" /><span class="category-overlay"></span
               ><span class="category-card-copy"
                 ><small>Nuestra especialidad</small><strong>Pastelería</strong
                 ><span>Descubrir dulces ↗</span></span
               ></a
             >
             <a class="category-card" href="pages/panaderia.html"
-              ><img
-                src="assets/images/panaderia.jpg"
+               data-reveal><img
+                src="assets/images/optimizadas/panaderia-840.webp"
                 alt="Panadería"
-                loading="lazy"
-              /><span class="category-overlay"></span
+                loading="lazy" width="840" height="1493" decoding="async" /><span class="category-overlay"></span
               ><span class="category-card-copy"
                 ><small>De cada día</small><strong>Panadería</strong
                 ><span>Ver más ↗</span></span
               ></a
             >
             <a class="category-card" href="pages/cafeteria.html"
-              ><img
-                src="assets/images/cafeteria.jpg"
+               data-reveal><img
+                src="assets/images/optimizadas/cafeteria-840.webp"
                 alt="Cafetería"
-                loading="lazy"
-              /><span class="category-overlay"></span
+                loading="lazy" width="840" height="630" decoding="async" /><span class="category-overlay"></span
               ><span class="category-card-copy"
                 ><small>Haz una pausa</small><strong>Cafetería</strong
                 ><span>Ven a disfrutar ↗</span></span
@@ -144,14 +140,13 @@
         </div>
       </section>
       <section class="feature-section">
-        <div class="feature-image">
+        <div class="feature-image" data-reveal>
           <img
-            src="assets/images/especial.jpg"
+            src="assets/images/optimizadas/tarta-especial-1000.webp"
             alt="Tarta especial"
-            loading="lazy"
-          />
+            loading="lazy" width="1000" height="1333" decoding="async" />
         </div>
-        <div class="feature-copy">
+        <div class="feature-copy" data-reveal>
           <p class="eyebrow">Momentos especiales</p>
           <h2>Hay celebraciones<br />que merecen una <em>tarta.</em></h2>
           <p>
@@ -165,7 +160,7 @@
         </div>
       </section>
       <section class="section-space">
-        <div class="container visit-strip-inner">
+        <div class="container visit-strip-inner" data-reveal>
           <div>
             <p class="eyebrow">Estamos en Guardo</p>
             <h2>Tu próxima parada <em>rica.</em></h2>
@@ -185,10 +180,9 @@
           aria-label="La Hornera de Mario, inicio"
         >
           <img
-            src="assets/images/logo-hornera.jpg"
+            src="assets/images/optimizadas/logo-320.webp"
             alt="La Hornera de Mario"
-            class="footer-logo"
-          />
+            class="footer-logo" width="320" height="320" decoding="async" loading="lazy" />
         </a>
         <div class="footer-signature">
           <span class="footer-tagline">Pastelería · Panadería · Cafetería</span>

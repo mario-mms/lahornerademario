@@ -1,9 +1,10 @@
-/* Interacciones de la carta y animaciones de la página de cafetería. */
+/* Interacciones de la carta de cafetería; la imagen grande se carga al abrir. */
 (() => {
   const dialog = document.querySelector("#breakfast-dialog");
   if (dialog && typeof dialog.showModal === "function") {
     const zoom = dialog.querySelector("[data-breakfast-zoom]");
     const scroll = dialog.querySelector(".cafe-dialog-scroll");
+    const fullImage = dialog.querySelector("[data-breakfast-full]");
     let opener;
 
     function resetZoom() {
@@ -19,6 +20,7 @@
         if (event.button !== 0 || event.ctrlKey || event.metaKey || event.shiftKey || event.altKey) return;
         event.preventDefault();
         opener = link;
+        if (fullImage && !fullImage.hasAttribute("src")) fullImage.src = fullImage.dataset.breakfastFull;
         dialog.showModal();
         resetZoom();
       });
@@ -45,15 +47,4 @@
     });
   }
 
-  if ("IntersectionObserver" in window && !window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
-    const observer = new IntersectionObserver((entries) => {
-      entries.forEach((entry) => {
-        if (entry.isIntersecting) {
-          entry.target.classList.add("cafe-revealed");
-          observer.unobserve(entry.target);
-        }
-      });
-    }, { threshold: 0.1 });
-    document.querySelectorAll("[data-cafe-reveal]").forEach((element) => observer.observe(element));
-  }
 })();
