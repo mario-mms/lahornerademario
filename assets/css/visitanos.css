@@ -190,10 +190,10 @@
   }
 }
 @media (prefers-reduced-motion: reduce) {
-  .contact-card {
+  html:not(.motion-preview) .contact-card {
     transition: none;
   }
-  .contact-card:hover {
+  html:not(.motion-preview) .contact-card:hover {
     transform: none;
   }
 }
